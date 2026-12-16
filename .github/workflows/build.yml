@@ -1,0 +1,30 @@
+name: Windows x64 build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GO111MODULE: 'off'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - run: go test -v ./...
+      - name: Build Windows x64
+        run: |
+          mkdir -p dist
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -ldflags='-s -w -H windowsgui' -o dist/DesktopCommander-Remote-x64.exe .
+          python3 fix_resources.py dist/DesktopCommander-Remote-x64.exe
+          cd dist
+          sha256sum DesktopCommander-Remote-x64.exe > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DesktopCommander-Remote-x64
+          path: dist/

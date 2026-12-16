@@ -1,0 +1,10 @@
+*.exe
+*.zip
+*.log
+*.log.*
+settings*.json
+session-history*.json
+session-history*.csv
+verification-*.txt
+*.tmp
+__pycache__/
