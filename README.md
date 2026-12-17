@@ -1,8 +1,14 @@
 # Desktop Commander Remote
 
-[![Windows x64 build](https://github.com/ATOMNFT/DesktopCommander-Remote/actions/workflows/build.yml/badge.svg?branch=dev)](https://github.com/ATOMNFT/DesktopCommander-Remote/actions/workflows/build.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Windows x64 build](https://github.com/ATOMNFT/DesktopCommander-Remote/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/ATOMNFT/DesktopCommander-Remote/actions/workflows/build.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 An unofficial, portable Windows x64 desktop and system tray launcher for Desktop Commander Remote. This project is not affiliated with or endorsed by the upstream project.
+
+## Download for Windows x64
+
+[Download DesktopCommander-Remote-x64.exe](https://github.com/ATOMNFT/DesktopCommander-Remote/releases/download/v0.4.0/DesktopCommander-Remote-x64.exe) · [SHA-256 checksum](https://github.com/ATOMNFT/DesktopCommander-Remote/releases/download/v0.4.0/SHA256SUMS.txt) · [v0.4.0 release notes](https://github.com/ATOMNFT/DesktopCommander-Remote/releases/tag/v0.4.0)
+
+Download the EXE, not GitHub’s source archive. The launcher is portable and unsigned, so Windows may display a warning. Compare the EXE’s SHA-256 hash with the value in `SHA256SUMS.txt` before running it.
 
 ## Screenshots
 
@@ -15,7 +21,7 @@ An unofficial, portable Windows x64 desktop and system tray launcher for Desktop
 ## Getting started
 
 1. Exit any previous launcher instance. Back up `%LOCALAPPDATA%\DesktopCommanderRemote` if you have existing records.
-2. Run the Windows x64 executable. Use Normal or Minimized PowerShell visibility for upstream setup and authentication.
+2. Run `DesktopCommander-Remote-x64.exe`. Use Normal or Minimized PowerShell visibility for upstream setup and authentication.
 3. Double-click the tray icon to open the dashboard. Start, Stop and Restart manage the agent process. Closing the dashboard hides it; Exit from the tray stops the agent.
 4. If Windows login startup was previously enabled, toggle it off and back on to register the new executable path.
 
@@ -54,4 +60,4 @@ if ($LASTEXITCODE -ne 0) { throw 'Resource correction failed' }
 
 The icon resource correction is mandatory. See [known limitations](KNOWN_LIMITATIONS.md), [changelog](CHANGELOG.md), [security notes](SECURITY.md) and [release test plan](RELEASE_TEST_PLAN.md).
 
-Release candidate: v0.4.0 RC3. Owner-reported Windows RC3 acceptance: 9/9 passed; isolated incorrect-checksum test returned exit 41. GitHub CI and release publication pending. MIT license; see upstream notices. The bootstrap is pinned and SHA-256 checked, and the agent launch version is pinned to 0.3.6.
+Stable release: v0.4.0. The maintainer passed all nine final Windows acceptance checks. The release provides a Windows x64 executable and its SHA-256 checksum. MIT license; see upstream notices. The bootstrap is pinned and SHA-256 checked, and the agent launch version is pinned to 0.3.6.
